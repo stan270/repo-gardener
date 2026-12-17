@@ -6,11 +6,11 @@ license: MIT
 
 # Repo Gardener
 
-Help prune open-source projects as they sprout. One agent can handle the entire process. When several people or agents collaborate, assign search, initial testing, independent verification, and remote writes separately.
+Help prune open-source projects as they sprout. One agent can handle the entire process. When several people or agents collaborate, assign search, initial testing, independent verification, and remote writes separately. Work trust-first: a well-verified problem report that a maintainer has reason to read is worth more than submission volume or an unsolicited patch.
 
 ## Find small projects to consider
 
-- Start each day by finding 8 to 10 small, active, early-stage open-source projects whose authors welcome feedback. Keep more candidates than the number of issues you plan to file that day.
+- Do not search by a default daily submission quota. In each round, start with a small number of active, early-stage open-source projects whose authors welcome feedback, and prioritize likely problem quality and evidence that a maintainer will actually read the report. If the user sets an explicit target for the current period, gather enough candidates to allow for attrition.
 
 - Favor projects that run locally in isolation, have clear core functionality, and have recent commits or author replies. Avoid projects that have been inactive for a long time, are purely demos, have code you cannot legally obtain, or require real accounts and paid services to try out.
 
@@ -50,7 +50,7 @@ Help prune open-source projects as they sprout. One agent can handle the entire 
 
 - If you're unsure whether you've found a bug, a design trade-off, or a problem with the test method, get an independent cross-check. If the two findings conflict, reconcile the evidence first. If you still cannot confirm the problem, do not file.
 
-- Aim to file 2 to 4 issues or bug reports for small projects each day. File fewer if you find fewer genuine problems. Never force the count or bundle unrelated problems into one issue.
+- Do not set a default daily issue quota. Judge progress weekly by substantive author responses, confirmed problems, author fixes, and invited fixes. File fewer issues when there are fewer genuine problems, and never bundle unrelated problems into one issue. An explicit target from the user for the current period overrides the no-default-quota rule, but not the evidence bar.
 
 - Prioritize problems that affect the core workflow, are easy for the author to understand, take few steps to reproduce, and have a clear scope for a fix. Usually file only the single most worthwhile issue per small project in a round to avoid overwhelming the author.
 
@@ -70,14 +70,12 @@ Help prune open-source projects as they sprout. One agent can handle the entire 
 
 - After filing, read the issue page back and treat the original page text as authoritative. Cross-check it against the notification email. Say so if the email hasn't arrived yet. Record the project, commit, issue type, evidence location, issue link, author's reply, and next step in the log.
 
-- As soon as you file an issue, decide whether to fix it immediately or wait for a reply. If the fix is unambiguous, the change is small, and the issue already spells out the expected behavior, open a fix PR without waiting for the author. If the author explicitly welcomes a fix, go ahead. If they explicitly decline, close the matter.
-
-- Wait for a reply when the author needs to decide, for example whether to rename something or report an error on a name collision, or how to weigh performance or architecture trade-offs. Also wait if you've already asked in the issue whether the author would like you to fix it. If the author usually fixes problems quickly and is likely to fix this one too, wait a bit to avoid duplicating work.
-
-- Mark entries awaiting replies in the log and monitor progress. After a few days without activity, reassess whether to open a PR directly. Do not repeatedly nudge the author.
+- For a new small project, let a high-quality issue establish the relationship first. Move to a fix PR only after the author gives a substantive response to that issue confirming the problem, inviting a fix, or clearly welcoming one. A proven-open contribution channel or a general statement welcoming contributions is not enough. If there is no response, stop at the issue rather than following it with a cold PR, and do not repeatedly nudge the author. If the author fixes the problem, treat that as a successful outcome, record the fixing commit or PR, and do not duplicate the work. If the author declines, close the matter. The only exceptions are an established project relationship whose existing agreement already covers the work, or an explicit waiver from the user after seeing the contribution-channel evidence and the risk that the work will go unused; naming a project is not by itself a waiver.
 
 - Before starting work, recheck upstream changes since the tested commit and the author's latest replies. Check whether anyone has already opened a PR for the same problem.
 
-- In the daily summary, report candidate counts, projects tested, problems confirmed, issues filed, and reasons for rejection separately. If you fall short of the target, say honestly that you found too few genuine problems. Never make up the difference with low-value issues.
+- In each round's summary, report candidate counts, projects tested, problems confirmed, issues filed, and reasons for rejection separately. Review weekly outcomes by substantive author responses, confirmed problems, author fixes, invited fixes, and silence. Submission counts are only the denominator. If there are too few genuine problems, say so honestly; never make up the difference with low-value issues.
+
+- End each contribution round with a genuinely-useful list covering every project touched through an issue or PR. Classify each project as ready for the user's workflow, with a concrete use case, integration cost, and boundaries; worth watching, with an explicit trigger; or contribution practice only, saying plainly when it has no current use. Do not push a tool to satisfy a metric, do not re-recommend something the user has rejected, and install or integrate a genuinely useful project only after the user approves.
 
 - `NO_ISSUE` means only that you found no problem on the paths you tested. List each untested area. Do not extend the conclusion to the entire project.
