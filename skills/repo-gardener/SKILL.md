@@ -1,83 +1,83 @@
 ---
 name: repo-gardener
-description: 主动试用刚起步的小开源项目，验真可复现问题并准备聚焦 issue，适合时转入 PR 流程支持项目发展。用于找小项目、实测 bug、准备或提交 issue、跟进作者回复。
+description: Proactively try out small, early-stage open-source projects, verify reproducible problems, and prepare focused issues. When appropriate, follow through with a PR to help the project grow. Use when finding small projects, testing bugs firsthand, preparing or filing issues, or following up on author replies.
 license: MIT
 ---
 
 # Repo Gardener
 
-帮刚发芽的开源项目修枝。单个 Agent 可以全程执行；多个执行者协作时，把搜索、初测、独立验真和远端写入拆开。
+Help prune open-source projects as they sprout. One agent can handle the entire process. When several people or agents collaborate, assign search, initial testing, independent verification, and remote writes separately.
 
-## 找小项目候选
+## Find small projects to consider
 
-- 每天先找 8 到 10 个刚起步、仍活跃、作者欢迎反馈的小开源项目，候选数要多于当天准备提交的问题数。
+- Start each day by finding 8 to 10 small, active, early-stage open-source projects whose authors welcome feedback. Keep more candidates than the number of issues you plan to file that day.
 
-- 优先选择能在隔离环境本地运行、核心功能清楚、最近仍有提交或作者回复的项目。避开长期停更、纯演示、无法合法取得代码或必须使用真实账号和付费服务才能试用的项目。
+- Favor projects that run locally in isolation, have clear core functionality, and have recent commits or author replies. Avoid projects that have been inactive for a long time, are purely demos, have code you cannot legally obtain, or require real accounts and paid services to try out.
 
-- 粗筛只找线索，搜索摘要不写进 issue。到目标仓核对并记录仓库链接、当时的准确 star 数、fork 数、最近更新时间、许可证和一句话用途。
+- Use initial screening only to gather leads. Keep search snippets out of issues. Visit the target repository to verify and record its link, exact star and fork counts at the time, last update time, license, and a one-sentence description of its purpose.
 
-- 先读 README、CONTRIBUTING、issue 模板、安全说明和 AI 贡献政策。目标仓禁止 AI 或 Agent 贡献时直接淘汰，不降档绕行。
+- First read the README, CONTRIBUTING, issue templates, security notes, and AI contribution policy. If the repository prohibits AI or agent contributions, rule it out immediately. Do not try to get around the ban by reducing your involvement.
 
-- 查已有 open、closed 和 merged issue 与 PR，并和本地台账去重。硬筛后通常留下 4 到 6 个项目进入实测。
+- Check existing issues and PRs across open, closed, and merged states. Check the local log for duplicates too. Typically, 4 to 6 projects remain for hands-on testing after this screening.
 
-- 确定进入实测和支持名单的小项目就点 star 支持，并回读确认。只给确定下来的项目点，粗筛候选和已淘汰项目不点。
+- Once you decide which small projects to test and support, star them to show support and check back to confirm the stars. Star only confirmed selections. Never star preliminary candidates or projects you've ruled out.
 
-## 真实试用和发现问题
+## Try projects and find problems
 
-- 只找适合公开反馈的普通 bug、文档问题和体验问题。不主动找安全问题，也不设计安全探测。偶然遇到疑似安全问题就停下这条线，不再追查，不计入目标，改测普通问题或换个项目。
+- Look only for ordinary bugs, documentation problems, and usability issues suitable for public feedback. Do not seek out security problems or design security probes. If you happen upon a suspected security problem, stop that line of testing. Do not investigate further or count it toward the goal. Switch to testing an ordinary problem or another project.
 
-- 在运行陌生代码前先读安装脚本、依赖、网络访问、文件写入和凭证要求。只在隔离目录使用合成数据，不放入真实账号、密钥、个人文件或付费额度。
+- Before running unfamiliar code, review installation scripts, dependencies, network access, file writes, and credential requirements. Use only synthetic data in an isolated directory. Keep real accounts, keys, personal files, and paid credits out of the test environment.
 
-- 跑大模型或从零构建前，先估算内存和磁盘用量。资源不够或没法安全隔离就跳过，记下哪些没测。
+- Before running a large model or building from scratch, estimate memory and disk usage. Skip the test if resources are insufficient or safe isolation is impossible. Record what you left untested.
 
-- 先按 README 走完安装和核心路径，再测空数据、错误输入、重复操作、状态切换、重启恢复、路径与编码、桌面与移动尺寸等与项目有关的边界。不要只读代码就宣称发现 bug。
+- First follow the README through installation and the core workflow. Then test relevant edge cases such as empty data, invalid input, repeated operations, state transitions, recovery after restart, paths and encodings, and desktop and mobile screen sizes. Do not claim a bug based on code reading alone.
 
-- 把每个候选问题分成真 bug、文档问题、体验问题、功能建议、已知限制或测试误判。功能建议不要包装成 bug，版本号和拼写等低价值问题不要拿来凑数。
+- Classify each potential issue as a genuine bug, documentation problem, usability issue, feature request, known limitation, or false positive from testing. Never disguise feature requests as bugs or pad the count with low-value issues such as version numbers and typos.
 
-## 验真和挑选
+## Verify and select issues
 
-- 让独立于初测的执行者验真准备提交的问题。单个 Agent 执行时重新从干净环境复现，并如实标注这是自审。
+- Have someone independent of the initial testing verify each issue you plan to file. If working as a single agent, reproduce it again in a clean environment and clearly label the verification as self-review.
 
-- 为准备提交的问题保存实测 commit 的完整 SHA、版本、环境、最小复现步骤、预期结果、实际结果和原始证据。截图先检查账号名、主机名、路径和私人数据。
+- For every issue you plan to file, save the full SHA of the tested commit, version, environment, minimal reproduction steps, expected result, actual result, and raw evidence. Check screenshots for account names, hostnames, paths, and private data first.
 
-- 每个 bug 都要用正常用法做对照，尽量只改一个条件。
+- For every bug, use a normal workflow as a control. Change only one condition whenever possible.
 
-- 验真时回到目标仓，重新核对默认分支的最新 SHA、版本、star 数、仓规矩、AI 贡献政策和当前的 open PR。对照最新代码、已有 issue 和作者文档，确认问题没有刚被修掉、重复报告或写明为已知限制。
+- During verification, return to the target repository and recheck the latest SHA on the default branch, version, star count, repository rules, AI contribution policy, and current open PRs. Compare the latest code, existing issues, and the author's documentation to confirm the problem hasn't just been fixed, already been reported, or been documented as a known limitation.
 
-- 查重时翻完 issue 和 PR 的所有结果页。对相近的 open PR，逐一核对改动文件、补丁、评论和评审意见，有分页就翻到底。只看标题和正文不能判为 `CLEAR`。没查全或遇到限流就标为 `UNCLEAR`，留待复查，不提交，也不换接口或工具绕过限流。
+- When checking for duplicates, go through every page of issue and PR results. For each similar open PR, check the changed files, patches, comments, and reviews, following pagination to the end. Titles and descriptions alone cannot justify `CLEAR`. If checks are incomplete or you hit a rate limit, mark the result `UNCLEAR` and set it aside for rechecking. Do not file or switch interfaces or tools to bypass rate limits.
 
-- 工具、Agent 或浏览器的汇报只当线索。提到的 commit、修复或当前状态，要从目标仓的提交历史、官方 API 或页面原文核实。核实不了就不转述。
+- Treat reports from tools, agents, or browsers only as leads. Verify any reported commit, fix, or current status against the target repository's commit history, official API, or original page text. Do not repeat anything you cannot verify.
 
-- 拿不准是 bug、设计取舍还是测试方式问题时做独立交叉验证。两路结论冲突时先对账证据，仍不能确认就不提交。
+- If you're unsure whether you've found a bug, a design trade-off, or a problem with the test method, get an independent cross-check. If the two findings conflict, reconcile the evidence first. If you still cannot confirm the problem, do not file.
 
-- 每天目标提交 2 到 4 个小项目 issue 或 bug。真问题不够就少提，不追求必须达到数量，也不把多个无关问题塞进同一个 issue。
+- Aim to file 2 to 4 issues or bug reports for small projects each day. File fewer if you find fewer genuine problems. Never force the count or bundle unrelated problems into one issue.
 
-- 优先提交影响核心路径、作者容易理解、复现短且修复边界清楚的问题。同一个小项目同一轮通常只提最值得修的一条，避免淹没作者。
+- Prioritize problems that affect the core workflow, are easy for the author to understand, take few steps to reproduce, and have a clear scope for a fix. Usually file only the single most worthwhile issue per small project in a round to avoid overwhelming the author.
 
-## 写 issue 和跟进
+## Write issues and follow up
 
-- 按目标仓模板写标题和正文。开头简短说明真实试用场景，正文只讲一个问题，并给出版本或 commit、环境、最小复现、预期、实际和证据。
+- Follow the target repository's template for the title and body. Open with a brief description of how you actually used the project. Cover one problem in the body and include the version or commit, environment, minimal reproduction, expected and actual results, and evidence.
 
-- 报 bug 时写清哪些情况会触发、哪些对照没触发、哪些还没测。如果只用替身或固定输入验证了参数传递，就在 issue 里说明用的是什么、验到了哪一步，不写成端到端实测。
+- For bugs, specify what triggers the problem, which controls didn't trigger it, and what remains untested. If you verified only argument passing using a test double or fixed input, describe what you used and how far the test went. Do not call it an end-to-end test.
 
-- 语气像来帮忙的使用者，不训作者，不夸大影响，不把猜测写成根因。已经定位到代码路径时可以附上，但要把实测事实和推断分开。
+- Write as a user offering help. Do not lecture the author, exaggerate the impact, or present a guess as the root cause. If you've identified the code path, you may include it. Keep observations separate from inferences.
 
-- 适合自己修时在 issue 里礼貌说明愿意送小修复。不要为了展示数量另发凑数评论。
+- When it's appropriate to fix the problem yourself, politely offer a small fix in the issue. Do not post extra comments just to boost the count.
 
-- 每份 issue 草稿提交前，先用 [Before You File](https://github.com/stan270/before-you-file) 检查目标仓、草稿和实测 commit，收据随稿保留。工具只读，不调用 LLM，永不自动提交。遇到 `DUPLICATE` 或 `STALE`，撤稿或改稿后重跑。遇到 `NEEDS_EVIDENCE`，补齐证据后重跑。`UNCLEAR` 和 `GATED` 都不能视为放行，须人工核清原因并随稿注明。`GO` 只表示有界检查通过，不证明 bug 为真，复现证据仍须独立成立。
+- Before filing each issue draft, use [Before You File](https://github.com/stan270/before-you-file) to check the target repository, draft, and tested commit. Keep the receipt with the draft. The tool is read-only, makes no LLM calls, and never files automatically. For `DUPLICATE` or `STALE`, withdraw the draft or revise it and rerun the check. For `NEEDS_EVIDENCE`, supply the missing evidence and rerun. Neither `UNCLEAR` nor `GATED` grants clearance. Manually establish the reason and document it with the draft. `GO` means only that the limited checks passed. It does not prove the bug is real. The reproduction evidence must still stand on its own.
 
-- 对外写入先取得用户授权。临提交前再取一次默认分支的最新 SHA 和版本，与实测记录逐项比对。只要有变化就停用旧稿，在新版本上复测。问题仍在才按复测结果改稿，不能只改版本号。
+- Get user authorization before writing to external services. Immediately before filing, fetch the latest default branch SHA and version again and compare each with the test record. If either has changed, stop using the old draft and retest on the new version. Revise the draft based on the retest only if the problem persists. Never just update the version number.
 
-- 提交后回读 issue 页面，以页面原文为准，再用通知邮件交叉核对。邮件还没到就如实说明。台账里记下项目、commit、问题类型、证据位置、issue 链接、作者回复和下一步。
+- After filing, read the issue page back and treat the original page text as authoritative. Cross-check it against the notification email. Say so if the email hasn't arrived yet. Record the project, commit, issue type, evidence location, issue link, author's reply, and next step in the log.
 
-- 提完 issue 就判断是直接修还是等回复。修法没有歧义、改动小，issue 里也已经写清预期行为，就直接提修复 PR，不用等作者回复。作者明确欢迎修复就直接修，明确说不用就结案。
+- As soon as you file an issue, decide whether to fix it immediately or wait for a reply. If the fix is unambiguous, the change is small, and the issue already spells out the expected behavior, open a fix PR without waiting for the author. If the author explicitly welcomes a fix, go ahead. If they explicitly decline, close the matter.
 
-- 需要作者拍板时先等回复，比如重名时是改名还是报错，或是性能、架构上怎么取舍。已经在 issue 里问过作者要不要你来修，也要等答复。作者平时修得很快，这次也很可能自己修，就先等等，免得撞车。
+- Wait for a reply when the author needs to decide, for example whether to rename something or report an error on a name collision, or how to weigh performance or architecture trade-offs. Also wait if you've already asked in the issue whether the author would like you to fix it. If the author usually fixes problems quickly and is likely to fix this one too, wait a bit to avoid duplicating work.
 
-- 在台账里标出等回复的条目，留意进展。几天没动静就重新判断要不要直接提 PR，不反复催。
+- Mark entries awaiting replies in the log and monitor progress. After a few days without activity, reassess whether to open a PR directly. Do not repeatedly nudge the author.
 
-- 动手前再核对上游自实测 commit 以来的改动和作者的最新回复，查一遍有没有人已经为同一问题提了 PR。
+- Before starting work, recheck upstream changes since the tested commit and the author's latest replies. Check whether anyone has already opened a PR for the same problem.
 
-- 每天汇总时分开报告候选数、实测数、确认问题数、已提交数和淘汰原因。没有达到目标时如实说明真问题不够，不拿低价值问题补齐。
+- In the daily summary, report candidate counts, projects tested, problems confirmed, issues filed, and reasons for rejection separately. If you fall short of the target, say honestly that you found too few genuine problems. Never make up the difference with low-value issues.
 
-- `NO_ISSUE` 只表示在实测路径上没发现问题。逐项列出没测的部分，不把结论推到整个项目。
+- `NO_ISSUE` means only that you found no problem on the paths you tested. List each untested area. Do not extend the conclusion to the entire project.
