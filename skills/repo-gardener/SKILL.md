@@ -18,6 +18,8 @@ Help prune open-source projects as they sprout. One agent can handle the entire 
 
 - First read the README, CONTRIBUTING, issue templates, security notes, and AI contribution policy. If the repository prohibits AI or agent contributions, rule it out immediately. Do not try to get around the ban by reducing your involvement.
 
+- Check issue-creation permission before investing in hands-on testing. Some repositories restrict issue creation to prior contributors, so a new account has no way to file at all. When screening a target, look for such a restriction and for recent issues filed by first-time contributors. If filing is restricted, surface that before testing and let the user decide whether to drop the target or change approach; never finish verifying a bug only to discover it cannot be filed.
+
 - Check existing issues and PRs across open, closed, and merged states. Check the local log for duplicates too. Typically, 4 to 6 projects remain for hands-on testing after this screening.
 
 - Once you decide which small projects to test and support, star them to show support and check back to confirm the stars. Star only confirmed selections. Never star preliminary candidates or projects you've ruled out.
