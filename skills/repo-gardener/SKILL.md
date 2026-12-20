@@ -35,6 +35,7 @@ Help prune open-source projects as they sprout. One agent can handle the entire 
 - First follow the README through installation and the core workflow. Then test relevant edge cases such as empty data, invalid input, repeated operations, state transitions, recovery after restart, paths and encodings, and desktop and mobile screen sizes. Do not claim a bug based on code reading alone.
 
 - Classify each potential issue as a genuine bug, documentation problem, usability issue, feature request, known limitation, or false positive from testing. Never disguise feature requests as bugs or pad the count with low-value issues such as version numbers and typos.
+- Report documentation problems, but do not fix them yourself. A documentation-only problem (wording, explanations, typos, or data-only corrections with no logic change) stays an issue report even when the author responds and welcomes a fix; never convert it into your own PR by default. Surface it for a user decision only when a maintainer explicitly assigns or invites the fix, or the documentation change is an inseparable part of a real logic change. Attach a quality assessment to every gardener issue you report (genuineness and importance, blast radius, quality of the author's response); never present submission counts as the achievement.
 
 ## Verify and select issues
 
