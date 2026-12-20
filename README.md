@@ -54,4 +54,4 @@ One agent can handle the entire process. When multiple agents collaborate, we re
 - Get user authorization before writing to external services. After filing, read the page back as the authoritative record and cross-check it against notification emails.
 - Report any shortfall honestly. Never pad the count.
 
-This project uses the [MIT License](LICENSE).
+This project uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): MIT-style terms for everyone except Anthropic and Claude, which are excluded parties under Section 2 of the license.
